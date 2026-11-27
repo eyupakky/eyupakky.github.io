@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyüp Akkaya · Yazılım Mimarı ve DevOps Uzmanı</title>
+<meta name="description" content="Eyüp Akkaya, Yazılım Mimarı ve DevOps Uzmanı: Java, mikroservisler, Kubernetes ve CI/CD.">
+<style>
+  :root{--accent:#8b8f98;--bg:#0c0e12;--card:#141820;--line:#262c37;--text:#eef1f6;--dim:#99a2b3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  main{max-width:1000px;margin:0 auto;padding:0 16px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+  nav b{font-size:1.1rem}
+  nav div{display:flex;gap:20px}
+  a{color:inherit;text-decoration:none}
+  nav a{color:var(--dim);font-size:.95rem}
+  .hero{padding:72px 0 88px}
+  .tag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 14px;font-size:.85rem;transition:color .6s,border-color .6s}
+  h1{font-size:clamp(2.6rem,9vw,5.6rem);line-height:1.02;letter-spacing:-.03em;margin:18px 0}
+  h1 em{font-style:normal;color:var(--accent);transition:color .6s}
+  .lead{max-width:560px;color:var(--dim);font-size:1.15rem}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;border-radius:10px;padding:12px 22px;font-weight:700;border:1px solid var(--line)}
+  .btn.main{background:var(--accent);border-color:var(--accent);color:#0c0e12;transition:background .6s,border-color .6s}
+  section{padding:48px 0}
+  h2{font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:-.02em;margin-bottom:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card small{color:var(--accent);font-weight:700;transition:color .6s}
+  .card h3{margin:6px 0}
+  .card p{color:var(--dim);font-size:.95rem}
+  .timeline{list-style:none;border-left:2px solid var(--line);padding-left:20px;display:grid;gap:16px}
+  .job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .job small{color:var(--accent);font-weight:700;display:block;transition:color .6s}
+  .job h3{margin:4px 0 0;line-height:1.35}
+  .job b{font-weight:600;font-size:.95rem}
+  .job p{color:var(--dim);font-size:.95rem;margin-top:6px}
+  .job h3,.job b,.job small{width:fit-content;max-width:100%}
+  h4{color:var(--dim);font-size:.9rem;margin:20px 0 10px;width:fit-content}
+  nav{flex-wrap:wrap}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 16px}
+  footer{padding:32px 0 48px;color:var(--dim);border-top:1px solid var(--line);font-size:.9rem}
+  #finale{display:block;width:100%;height:min(46vw,380px);min-height:200px}
+
+  /* Kurulum sırasında: öğeler yerini korur ama görünmez */
+  .building [data-b]{opacity:0}
+  [data-b].ready{opacity:1;transition:opacity .25s}
+
+  #layer{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:20}
+  .cursor{position:absolute;left:0;top:0;will-change:transform}
+  .cursor svg{display:block;filter:drop-shadow(0 2px 3px #0008)}
+  .cursor span{position:absolute;left:14px;top:16px;white-space:nowrap;font-size:11px;font-weight:700;color:#0c0e12;border-radius:6px;padding:0 7px}
+  .frame{position:absolute;border:1.5px solid #4da3ff;background:#4da3ff14}
+  .frame::before,.frame::after{content:"";position:absolute;width:6px;height:6px;background:#fff;border:1px solid #4da3ff}
+  .frame::before{left:-4px;top:-4px}
+  .frame::after{right:-4px;bottom:-4px}
+  #picker{position:absolute;background:#1b2029;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;z-index:19}
+  #picker i{width:30px;height:30px;border-radius:50%;display:block;transition:transform .2s}
+  #picker i.on{transform:scale(1.3);outline:2px solid #fff;outline-offset:2px}
+
+  .tools{position:fixed;right:16px;bottom:16px;z-index:30}
+  .tools button{font:600 14px system-ui,sans-serif;background:#1b2029;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:10px 18px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <b data-b="text">Eyüp Akkaya</b>
+    <div>
+      <a href="#deneyim" data-b="text">Deneyim</a>
+      <a href="#isler" data-b="text">Projeler</a>
+      <a href="#beceriler" data-b="text">Beceriler</a>
+      <a href="#iletisim" data-b="text">İletişim</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="tag" data-b="text">Yazılım Mimarı ve DevOps Uzmanı · Ankara</span>
+    <h1><span data-b="text">Merhaba, ben</span><br><em data-b="text">Eyüp Akkaya</em></h1>
+    <p class="lead" data-b="text">2017'den beri Java ekosisteminde yazılım geliştiriyorum, 2019'dan beri DevOps süreçlerindeyim. Mikroservisler tasarlıyor, CI/CD hatları ve Kubernetes altyapıları kuruyorum.</p>
+    <div class="row">
+      <a class="btn main" data-b="box" href="#deneyim">Deneyimim</a>
+      <a class="btn" data-b="box" href="https://github.com/eyupakky" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section id="deneyim">
+    <h2 data-b="text">Deneyim</h2>
+    <ol class="timeline">
+      <li class="job" data-b="box">
+        <small data-b="text">Ağu 2024 – bugün</small>
+        <h3 data-b="text">Yazılım Mimarı ve DevOps Uzmanı</h3>
+        <b data-b="text">Konumsal Bilgi Teknolojileri</b>
+        <p data-b="text">Kamu ve kurumsal ölçekli coğrafi bilgi sistemi projelerinde DevOps mimarisinin uçtan uca kurulması, Spring Boot mikroservis mimarisine teknik liderlik ve mentorluk.</p>
+      </li>
+      <li class="job" data-b="box">
+        <small data-b="text">Tem 2022 – Ağu 2024</small>
+        <h3 data-b="text">Kıdemli Yazılım Uzmanı ve DevOps Sorumlusu</h3>
+        <b data-b="text">Özel bir banka</b>
+        <p data-b="text">Yüksek ölçekli bankacılık altyapısında canlı ortam sürüm yönetimi, yayın ve geri dönüş süreçleri; ödeme ve kredi modüllerinde backend geliştirme.</p>
+      </li>
+      <li class="job" data-b="box">
+        <small data-b="text">Nis 2019 – Tem 2022</small>
+        <h3 data-b="text">Yazılım Mühendisi · Ar-Ge ve Uyarlama</h3>
+        <b data-b="text">Netcad</b>
+        <p data-b="text">IoT platformu için backend, web ve mobil geliştirme; Docker ve Jenkins ile derleme ve dağıtım hatları; belediyecilik sistemi kurulumları.</p>
+      </li>
+      <li class="job" data-b="box">
+        <small data-b="text">Mar 2017 – Nis 2019</small>
+        <h3 data-b="text">Java Geliştirici</h3>
+        <b data-b="text">Başarsoft</b>
+        <p data-b="text">Afet yönetimi projesinde full-stack Java; harita üzerinde canlı analiz geliştirmeleri ve veritabanı taşıma.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="isler">
+    <h2 data-b="text">Kendi projelerim</h2>
+    <div class="grid">
+      <article class="card" data-b="box">
+        <small data-b="text">Mobil uygulama</small>
+        <h3 data-b="text">Şarj Pusulası</h3>
+        <p data-b="text">Elektrikli araçlar için şarj istasyonu bulucu. Flutter uygulaması, Python API ve günlük veri hattı.</p>
+      </article>
+      <article class="card" data-b="box">
+        <small data-b="text">Mobil uygulama</small>
+        <h3 data-b="text">Metraj Hesabı</h3>
+        <p data-b="text">İnşaat metrajını telefonda hesaplamak için Flutter ile baştan yazılan uygulama.</p>
+      </article>
+      <article class="card" data-b="box">
+        <small data-b="text">Oyun</small>
+        <h3 data-b="text">Roblox oyunları</h3>
+        <p data-b="text">Tile Bridge, Night Raid, Cloud Climb Obby ve diğerleri.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="beceriler">
+    <h2 data-b="text">Kullandıklarım</h2>
+    <h4 data-b="text">Backend</h4>
+    <div class="chips">
+      <span class="chip" data-b="box">Java</span>
+      <span class="chip" data-b="box">Spring Boot</span>
+      <span class="chip" data-b="box">Groovy</span>
+      <span class="chip" data-b="box">Hibernate</span>
+      <span class="chip" data-b="box">Liquibase</span>
+    </div>
+    <h4 data-b="text">DevOps ve altyapı</h4>
+    <div class="chips">
+      <span class="chip" data-b="box">Docker</span>
+      <span class="chip" data-b="box">Kubernetes</span>
+      <span class="chip" data-b="box">Rancher</span>
+      <span class="chip" data-b="box">Jenkins</span>
+      <span class="chip" data-b="box">GitLab CI/CD</span>
+      <span class="chip" data-b="box">Ansible</span>
+      <span class="chip" data-b="box">Terraform</span>
+    </div>
+    <h4 data-b="text">Bulut ve izleme</h4>
+    <div class="chips">
+      <span class="chip" data-b="box">AWS</span>
+      <span class="chip" data-b="box">Azure</span>
+      <span class="chip" data-b="box">OpenStack</span>
+      <span class="chip" data-b="box">Prometheus</span>
+      <span class="chip" data-b="box">Grafana</span>
+      <span class="chip" data-b="box">Graylog</span>
+      <span class="chip" data-b="box">ELK</span>
+    </div>
+    <h4 data-b="text">Veri ve harita</h4>
+    <div class="chips">
+      <span class="chip" data-b="box">PostgreSQL</span>
+      <span class="chip" data-b="box">PostGIS</span>
+      <span class="chip" data-b="box">Oracle</span>
+      <span class="chip" data-b="box">Redis</span>
+      <span class="chip" data-b="box">GeoTools</span>
+      <span class="chip" data-b="box">OpenLayers</span>
+    </div>
+    <h4 data-b="text">Güvenlik, arayüz ve mobil</h4>
+    <div class="chips">
+      <span class="chip" data-b="box">Keycloak</span>
+      <span class="chip" data-b="box">OAuth2</span>
+      <span class="chip" data-b="box">Angular</span>
+      <span class="chip" data-b="box">React</span>
+      <span class="chip" data-b="box">Flutter</span>
+    </div>
+  </section>
+
+  <section id="egitim">
+    <h2 data-b="text">Eğitim</h2>
+    <div class="card" data-b="box">
+      <small data-b="text">2012 – 2016</small>
+      <h3 data-b="text">Bilgisayar Mühendisliği</h3>
+      <p data-b="text">Cumhuriyet Üniversitesi, Sivas. GDG Sivas ve bir öğrenci kulübünün kurucusu; 30'dan fazla etkinlik.</p>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <canvas id="finale" aria-label="İmleçlerden oluşan MERHABA yazısı" role="img"></canvas>
+    <div class="row" style="justify-content:center">
+      <a class="btn main" data-b="box" href="mailto:eyup.akky@gmail.com">eyup.akky@gmail.com</a>
+      <a class="btn" data-b="box" href="https://github.com/eyupakky" target="_blank" rel="noopener">github.com/eyupakky</a>
+    </div>
+  </section>
+
+  <footer data-b="text">Bu sayfa gözünün önünde kuruldu. Düz HTML, CSS ve JavaScript.</footer>
+</main>
+
+<div id="layer" aria-hidden="true"></div>
+<div class="tools"><button id="skip" type="button">Animasyonu atla</button></div>
+
+<script>
+(() => {
+  const ACCENT = '#c6f432';
+  const SWATCHES = ['#ff6b6b', '#ffb020', ACCENT, '#2dd4bf', '#7c8cff'];
+  const TEAM = [['Eyüp', '#c6f432'], ['Java', '#ffb020'], ['Flutter', '#4da3ff'], ['Spring', '#6ee7a0'],
+                ['React', '#67e8f9'], ['Python', '#fde047'], ['Docker', '#60a5fa'], ['Godot', '#a5b4fc'],
+                ['Luau', '#f9a8d4'], ['SQL', '#fca5a5']];
+  const ARROW = 'M1 1 L1 17 L5.5 13 L8.5 19.5 L11.5 18 L8.5 12 L14 12 Z';
+
+  const layer = document.getElementById('layer');
+  const button = document.getElementById('skip');
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let run = 0;               // her yeniden başlatmada artar; eski akış kendini durdurur
+  let follow = true;         // ziyaretçi kaydırırsa otomatik kaydırma kapanır
+  let cursors = [];
+
+  ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => follow = false, { passive: true }));
+
+  class Stop extends Error {}
+  const check = id => { if (id !== run) throw new Stop(); };
+
+  // t: 0..1 ilerlemeyle her karede çağrılır
+  function tween(id, ms, step) {
+    return new Promise((resolve, reject) => {
+      let start;
+      const frame = now => {
+        if (id !== run) return reject(new Stop());
+        start ??= now;
+        const t = Math.min(1, (now - start) / ms);
+        step(t);
+        t < 1 ? requestAnimationFrame(frame) : resolve();
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+  const wait = (id, ms) => tween(id, ms, () => {});
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  function makeCursor([name, color]) {
+    const el = document.createElement('div');
+    el.className = 'cursor';
+    el.innerHTML = `<svg width="16" height="22" viewBox="0 0 16 22"><path d="${ARROW}" fill="${color}" stroke="#0c0e12"/></svg><span style="background:${color}">${name}</span>`;
+    layer.appendChild(el);
+    const c = { el, x: Math.random() * innerWidth, y: scrollY + (Math.random() < .5 ? -40 : innerHeight + 40) };
+    place(c, c.x, c.y);
+    return c;
+  }
+  function place(c, x, y) {
+    c.x = x; c.y = y;
+    c.el.style.transform = `translate(${Math.min(x, root.clientWidth - 18)}px,${y}px)`;
+  }
+  function move(id, c, x, y, ms) {
+    const x0 = c.x, y0 = c.y, bend = (Math.random() - .5) * 80;
+    return tween(id, ms, t => {
+      const e = ease(t), arc = Math.sin(Math.PI * e) * bend;
+      place(c, x0 + (x - x0) * e + arc, y0 + (y - y0) * e - arc * .4);
+    });
+  }
+  const rectOf = el => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height };
+  };
+
+  async function build(id, c, el) {
+    let r = rectOf(el);
+    await move(id, c, r.x, r.y, 260 + Math.random() * 160);
+    const frame = document.createElement('div');
+    frame.className = 'frame';
+    layer.appendChild(frame);
+    await tween(id, 240, t => {
+      const w = r.w * ease(t), h = r.h * ease(t);
+      Object.assign(frame.style, { left: r.x + 'px', top: r.y + 'px', width: w + 'px', height: h + 'px' });
+      place(c, r.x + w, r.y + h);
+    });
+    if (el.dataset.b === 'text') await type(id, el);
+    else el.classList.add('ready');
+    frame.remove();
+  }
+
+  // Yazılmamış kısım görünmez olarak yerinde durur, böylece sayfa zıplamaz
+  async function type(id, el) {
+    const text = el.dataset.text;
+    const done = document.createElement('span'), rest = document.createElement('span');
+    rest.style.visibility = 'hidden';
+    rest.textContent = text;
+    el.replaceChildren(done, rest);
+    el.classList.add('ready');
+    await tween(id, Math.min(850, 160 + text.length * 14), t => {
+      const n = Math.round(text.length * t);
+      done.textContent = text.slice(0, n);
+      rest.textContent = text.slice(n);
+    });
+    el.textContent = text;
+  }
+
+  async function group(id, elements) {
+    if (!elements.length) return;
+    if (follow) {
+      const top = rectOf(elements[0]).y - innerHeight * .25;
+      if (top > scrollY) scrollTo({ top, behavior: 'smooth' });
+    }
+    const queue = [...elements];
+    await Promise.all(cursors.map(async (c, i) => {
+      await wait(id, i * 70);
+      while (queue.length) await build(id, c, queue.shift());
+    }));
+  }
+
+  async function pickColor(id) {
+    const anchor = rectOf(document.querySelector('.hero .row'));
+    const picker = document.createElement('div');
+    picker.id = 'picker';
+    picker.innerHTML = SWATCHES.map(s => `<i style="background:${s}"></i>`).join('');
+    picker.style.left = anchor.x + 'px';
+    picker.style.top = anchor.y + anchor.h + 14 + 'px';
+    layer.appendChild(picker);
+    const dots = [...picker.children], boss = cursors[0];
+    for (const i of [0, 4, 1, 2]) {
+      const r = rectOf(dots[i]);
+      await move(id, boss, r.x + r.w / 2, r.y + r.h / 2, 280);
+      dots.forEach((d, n) => d.classList.toggle('on', n === i));
+      root.style.setProperty('--accent', SWATCHES[i]);
+      await wait(id, 220);
+    }
+    await wait(id, 250);
+    picker.remove();
+  }
+
+  /* Final: yüzlerce imleç bir araya gelip yazıyı oluşturur (canvas) */
+  const canvas = document.getElementById('finale');
+  const WORD = 'MERHABA';
+  let particles = [];
+
+  function targets(w, h, count) {
+    const off = document.createElement('canvas');
+    off.width = w; off.height = h;
+    const g = off.getContext('2d', { willReadFrequently: true });
+    let size = h * .8;
+    g.font = `900 ${size}px system-ui, sans-serif`;
+    size *= Math.min(1, w * .94 / g.measureText(WORD).width);
+    g.font = `900 ${size}px system-ui, sans-serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(WORD, w / 2, h / 2);
+    const data = g.getImageData(0, 0, w, h).data;
+    const collect = step => {
+      const pts = [];
+      for (let y = 0; y < h; y += step)
+        for (let x = 0; x < w; x += step)
+          if (data[(y * w + x) * 4 + 3] > 128) pts.push([x, y]);
+      return pts;
+    };
+    let step = 16, pts = collect(step);
+    while (pts.length < count && step > 3) pts = collect(--step);
+    return pts;
+  }
+
+  function drawFinale(t) {
+    const g = canvas.getContext('2d');
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    g.clearRect(0, 0, w, h);
+    const shape = new Path2D(ARROW);
+    for (const p of particles) {
+      const e = ease(Math.max(0, Math.min(1, (t - p.delay) / .65)));
+      g.save();
+      g.translate(p.sx + (p.x - p.sx) * e, p.sy + (p.y - p.sy) * e);
+      g.scale(p.size, p.size);
+      g.fillStyle = p.color;
+      g.globalAlpha = Math.min(1, e * 3);
+      g.fill(shape);
+      g.restore();
+    }
+  }
+
+  function prepareFinale() {
+    const w = Math.round(canvas.clientWidth), h = Math.round(canvas.clientHeight);
+    const ratio = Math.min(2, devicePixelRatio || 1);
+    canvas.width = w * ratio; canvas.height = h * ratio;
+    canvas.getContext('2d').setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = w < 600 ? 320 : 760;
+    const pts = targets(w, h, count);
+    const size = w < 600 ? .34 : .5;
+    particles = pts.map(([x, y], i) => ({
+      x: x - 2, y: y - 3, size,
+      sx: Math.random() * w, sy: Math.random() < .5 ? -30 : h + 30,
+      delay: Math.random() * .35,
+      color: i % 6 ? ACCENT : TEAM[i % TEAM.length][1]
+    }));
+  }
+
+  function showAll() {
+    run++;
+    layer.replaceChildren();
+    document.body.classList.remove('building');
+    document.querySelectorAll('[data-b="text"]').forEach(el => el.textContent = el.dataset.text);
+    root.style.setProperty('--accent', ACCENT);
+    prepareFinale();
+    drawFinale(1);
+    button.textContent = 'Tekrar oynat';
+  }
+
+  async function play() {
+    const id = ++run;
+    follow = true;
+    button.textContent = 'Animasyonu atla';
+    layer.replaceChildren();
+    root.style.removeProperty('--accent');
+    document.querySelectorAll('[data-b]').forEach(el => el.classList.remove('ready'));
+    document.body.classList.add('building');
+    prepareFinale();
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    scrollTo(0, 0);
+    cursors = TEAM.slice(0, innerWidth < 600 ? 5 : TEAM.length).map(makeCursor);
+    const all = s => [...document.querySelectorAll(s)];
+    try {
+      await wait(id, 400);
+      await group(id, all('nav [data-b]'));
+      await group(id, all('.hero [data-b]'));
+      await pickColor(id);
+      await group(id, all('#deneyim > [data-b]'));
+      await group(id, all('.job'));
+      await group(id, all('.job [data-b]'));
+      await group(id, all('#isler > [data-b]'));
+      await group(id, all('#isler .card'));
+      await group(id, all('#isler .card [data-b]'));
+      await group(id, all('#beceriler [data-b]'));
+      await group(id, all('#egitim [data-b]'));
+      if (follow) canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      cursors.forEach(c => move(id, c, c.x < innerWidth / 2 ? -60 : innerWidth, c.y, 500)
+        .then(() => c.el.remove(), () => {}));
+      await wait(id, 450);
+      await tween(id, 2600, drawFinale);
+      check(id);
+      await group2(id, all('#iletisim [data-b], footer[data-b]'));
+      showAll();
+    } catch (e) {
+      if (!(e instanceof Stop)) { showAll(); throw e; }
+    }
+  }
+
+  // Ekipten ayrılan imleçlerin yerine son iki öğeyi tek "Eyüp" imleci kurar
+  async function group2(id, elements) {
+    cursors = [makeCursor(TEAM[0])];
+    for (const el of elements) await build(id, cursors[0], el);
+  }
+
+  document.querySelectorAll('[data-b="text"]').forEach(el => el.dataset.text = el.textContent);
+  button.addEventListener('click', () => button.textContent === 'Tekrar oynat' ? play() : showAll());
+  // Menü bağlantısına tıklayan beklemek istemiyordur
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => follow = false));
+  let lastWidth = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === lastWidth) return;
+    lastWidth = innerWidth;
+    showAll();
+  });
+  reduced ? showAll() : document.fonts.ready.then(play);
+})();
+</script>
+</body>
+</html>
